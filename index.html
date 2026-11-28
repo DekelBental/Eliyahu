@@ -1,333 +1,580 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>משק אליהו | מרום גולן</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Heebo', sans-serif;
-            background-color: #fcfbf9;
-            color: #333;
-        }
-        
-        h1, h2, h3, .brand-font {
-            font-family: 'Rubik', sans-serif;
-        }
-
-        .hero-bg {
-            position: relative;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        /* Smooth Scroll Behavior */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        .cart-badge {
-            animation: bounce 0.5s;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משק אליהו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, slow, honest - a family farm stall talking to its neighbours
+   IDEA: the farm counter - chalkboard boards, kraft labels, a stamped seal on everything
+   PICTURE: Eliyahu in the wheat at first light, full bleed, the seal resting on the field
+   COLOUR and TYPE: natural cream, dark soil, wheat gold; David Libre titles, Heebo text, Amatic for his hand
+   LAYOUT: full-width bands that alternate cream and soil, a sticky counter-bar, a cart that slides in */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4ECDD,#1C1713);--card:light-dark(#FBF7EF,#27201B);--ink:light-dark(#2B2420,#F1E7D6);
+--muted:light-dark(#6E5A48,#C4B49C);--line:light-dark(#D9CBB2,#3E342C);--gold:#C9962E;--goldink:light-dark(#8E6516,#DDB25A);
+--soil:light-dark(#2B2420,#120E0B);--onsoil:#F4ECDD;--straw:light-dark(#E6D3A8,#3A3026);--red:light-dark(#A8261C,#F08A7E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:'David Libre',serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.soil{background:var(--soil);color:var(--onsoil)}
+.soil .muted{color:#CDBFA6}
+.straw{background:var(--straw)}
+.muted{color:var(--muted)}
+.hand{font-family:'Amatic SC',cursive;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:500 16px Heebo,sans-serif;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--goldink);border-color:var(--goldink);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2B2420}.btn.gold:hover{background:#B07F1E;border-color:#B07F1E}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.ghost:hover{background:var(--gold);border-color:var(--gold);color:#2B2420}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.link{font-weight:500;color:var(--goldink);text-decoration:none;border-bottom:1px solid currentColor}
+/* top */
+.notice{background:var(--soil);color:var(--onsoil);font-size:13px;text-align:center;padding:7px 16px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:46px;height:46px;object-fit:contain}
+.brand b{font:700 24px 'David Libre',serif}
+nav.main{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main a{flex:none;text-decoration:none;padding:10px 12px;font-weight:500;border-bottom:2px solid transparent}
+nav.main a[aria-current=page]{border-color:var(--gold)}
+.cartbtn{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:500 15px Heebo;cursor:pointer;border-radius:2px}
+.cartbtn .n{min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:#2B2420;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 6px}
+@media(max-width:760px){.topin{flex-wrap:wrap;gap:6px 12px}nav.main{order:3;flex-basis:100%;margin-inline:-6px}.brand b{font-size:20px}}
+/* hero */
+.hero{position:relative;min-height:clamp(520px,80vh,780px);display:grid;align-items:end;overflow:hidden;color:#F4ECDD}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(28,22,17,0) 30%,rgba(28,22,17,.82) 78%),linear-gradient(to top,rgba(28,22,17,.7),rgba(28,22,17,0) 45%)}
+.heroin{position:relative;z-index:1;padding:clamp(32px,6vw,80px) max(5vw,16px);display:flex;justify-content:flex-end;max-width:1340px;width:100%;margin-inline:auto}
+.herocopy{max-width:520px;display:grid;gap:18px}
+.herocopy p{font-size:19px;color:#EADFC9}
+.seal{position:absolute;z-index:2;width:clamp(110px,14vw,170px);inset-inline-start:max(5vw,16px);bottom:-34px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+@media(max-width:600px){.hero::after{background:linear-gradient(to top,rgba(28,22,17,.92) 35%,rgba(28,22,17,.1))}.hero>img.bg{object-position:62% 30%}.seal{bottom:auto;top:16px;width:92px}}
+/* board (chalk) */
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.chalk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.chalk div{border-top:2px solid var(--gold);padding-top:12px}
+.chalk b{font:700 21px 'David Libre',serif;display:block}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:clamp(16px,2vw,28px)}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--straw)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:21px}.card h3 a{text-decoration:none}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.price{font:700 22px 'David Libre',serif;white-space:nowrap}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--soil);color:var(--onsoil);font-size:12px;font-weight:500;padding:4px 10px;z-index:1}
+.badge.gold{background:var(--gold);color:#2B2420}
+.add{min-height:44px;padding:0 16px;border:0;background:var(--ink);color:var(--bg);font:500 15px Heebo;cursor:pointer;border-radius:2px}
+.add:hover{background:var(--goldink);color:#fff}.add[disabled]{background:transparent;color:var(--muted);border:1px solid var(--line);cursor:default}
+/* shop tools */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:28px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Heebo;cursor:pointer;border-radius:20px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.field{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Heebo,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:2px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.tools .field{width:auto}.tools input{width:220px}.tools select{width:auto}
+/* feature */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line)}
+.feature>img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.feature .in{padding:clamp(24px,4vw,56px);display:grid;gap:16px;align-content:center}
+@media(max-width:760px){.feature{grid-template-columns:1fr}}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.list li{padding-inline-start:18px;position:relative}.list li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.split img{width:100%;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split img{aspect-ratio:4/3}}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.years b{display:block;font:700 26px 'David Libre',serif;color:var(--goldink)}
+.years span{font-size:14px;color:var(--muted)}
+@media(max-width:500px){.years{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* steps */
+.lines{display:grid;gap:28px}
+.line{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
+.line img{width:140px;height:140px;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.steps div{border-top:2px solid var(--gold);padding-top:8px;font-size:14px}
+.steps b{display:block;font-size:15px}
+@media(max-width:600px){.line{grid-template-columns:1fr}.line img{width:100%;height:160px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.values div{border-top:2px solid var(--gold);padding-top:14px;display:grid;gap:6px}
+.values b{font:700 26px 'David Libre',serif}
+.values q{font-family:'David Libre',serif;font-size:18px;color:#E6D3A8}
+/* product page */
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.pp>img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.pp .in{display:grid;gap:16px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.qty output{min-width:34px;text-align:center;font-weight:700}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+dl.facts dt{color:var(--muted)}dl.facts dd{margin:0}
+.crumb{font-size:14px;margin-bottom:18px}.crumb a{text-decoration:none;color:var(--muted)}
+@media(max-width:760px){.pp{grid-template-columns:1fr}}
+/* visit map */
+.map{position:relative;height:320px;background:var(--straw);border:1px solid var(--line);overflow:hidden}
+.map>div{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;text-align:center}
+.map .lab{background:var(--soil);color:var(--onsoil);font-size:12px;padding:3px 8px;align-self:flex-end;margin:10px}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(18,14,11,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:var(--bg);z-index:41;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .3s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer .items{flex:1;overflow-y:auto;padding:8px 20px}
+.ci{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci img{width:72px;height:72px;object-fit:cover}
+.ci b{font:700 17px 'David Libre',serif;display:block}
+.ci .qty button{width:34px;height:34px;font-size:17px}
+.x{border:0;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;min-height:32px}
+.drawer footer{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.ship{font-size:14px}.meter{height:8px;background:var(--straw);margin-top:6px}.meter i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.iconx{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.co fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0;display:grid;gap:14px}
+.co legend{font:700 24px 'David Libre',serif;padding:0 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.opt:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.opt input{width:20px;min-height:20px;margin-top:3px;accent-color:#9A6F1A}
+.opt b{display:block}
+.sum{background:var(--card);border:1px solid var(--line);padding:22px;display:grid;gap:10px;position:sticky;top:110px}
+.sum .r{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.sum .t{font:700 24px 'David Libre',serif;border-top:1px solid var(--line);padding-top:12px}
+.err{color:var(--red);font-size:13px;font-weight:500}
+.demo{font-size:13px;background:var(--straw);padding:10px 12px}
+@media(max-width:860px){.co{grid-template-columns:1fr}.sum{position:static}.two{grid-template-columns:1fr}}
+/* footer */
+footer.site{background:var(--soil);color:var(--onsoil)}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h3{font-size:19px;margin-bottom:10px}
+.fgrid a{text-decoration:none;display:block;padding:3px 0;color:#E6D3A8}
+.fgrid p{color:#CDBFA6;font-size:15px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.fgrid{grid-template-columns:1fr}}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translate(50%,120px);background:var(--soil);color:var(--onsoil);padding:12px 18px;z-index:50;transition:transform .3s;display:flex;gap:14px;align-items:center;font-size:15px;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(50%,0)}
+.toast button{background:transparent;border:0;color:var(--gold);font:500 15px Heebo;cursor:pointer;text-decoration:underline;min-height:36px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.view[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
+<div class="notice">משלוח חינם מעל 250 ₪ · משלוחים בימי חמישי לגולן ולגליל · אתר הדגמה, לא ייגבה תשלום</div>
+<header class="top">
+<div class="topin">
+<a class="brand" href="#home"><img src="img/logo.png" alt=""><b>משק אליהו</b></a>
+<nav class="main" aria-label="ניווט ראשי">
+<a href="#shop">החנות</a><a href="#boxes">מארזים</a><a href="#story">הסיפור שלנו</a><a href="#visit">בואו לבקר</a><a href="#recipes">מתכונים</a>
+</nav>
+<button class="cartbtn" id="openCart" aria-label="פתיחת הסל"><span>הסל</span><span class="n" id="cartN">0</span></button>
+</div>
+</header>
 
-    <!-- Navigation -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20">
-                <div class="flex items-center">
-                    <a href="#" class="flex-shrink-0 flex items-center gap-2">
-                        <i class="fa-solid fa-wheat-awn text-yellow-600 text-3xl"></i>
-                        <span class="brand-font font-bold text-2xl text-stone-800">משק אליהו</span>
-                    </a>
-                    <div class="hidden md:ml-6 md:flex md:space-x-8 md:space-x-reverse mr-10">
-                        <a href="#home" class="text-stone-600 hover:text-yellow-600 px-3 py-2 rounded-md text-lg font-medium transition">בית</a>
-                        <a href="#about" class="text-stone-600 hover:text-yellow-600 px-3 py-2 rounded-md text-lg font-medium transition">הסיפור שלנו</a>
-                        <a href="#shop" class="text-stone-600 hover:text-yellow-600 px-3 py-2 rounded-md text-lg font-medium transition">החנות</a>
-                        <a href="#info" class="text-stone-600 hover:text-yellow-600 px-3 py-2 rounded-md text-lg font-medium transition">מידע וצור קשר</a>
-                    </div>
-                </div>
-                <div class="flex items-center">
-                    <button class="relative p-2 text-stone-600 hover:text-yellow-600 transition" onclick="toggleCart()">
-                        <i class="fa-solid fa-shopping-cart text-2xl"></i>
-                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/4 -translate-y-1/4 bg-red-600 rounded-full opacity-0 transition-opacity">0</span>
-                    </button>
-                    <!-- Mobile menu button -->
-                    <div class="md:hidden mr-4 flex items-center">
-                        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-stone-600 hover:text-stone-900 focus:outline-none">
-                            <i class="fa-solid fa-bars text-2xl"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="hero">
+<img class="bg" src="img/hero.jpg" alt="אליהו קוצר חיטה במגל בשדה, באור בוקר">
+<div class="heroin"><div class="herocopy">
+<h1>שורשים של פעם. טעם של אמת.</h1>
+<p>לחם, גבינות וריבות ממשק משפחתי ברמת הגולן, מאז 1948. מהשדה שלנו, ישר לשולחן שלכם.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="#shop">לחנות</a><a class="btn ghost" href="#boxes"><span>המארזים</span></a></div>
+</div></div>
+<img class="seal" src="img/logo.png" alt="">
+</div>
+<div class="band soil"><div class="wrap board">
+<div style="display:grid;gap:10px"><span class="hand" style="font-size:34px;color:var(--gold)" id="monthName"></span><h2>מה בעונה עכשיו</h2><p class="muted">הדוכן משתנה עם העונות. זה מה שאליהו ממליץ החודש.</p></div>
+<div class="chalk" id="season"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="feature" id="featureBox"></div>
+</div></div>
+<div class="band straw"><div class="wrap">
+<div class="sec-head"><h2>הכי אהובים בדוכן</h2><a class="link" href="#shop">לכל המוצרים</a></div>
+<div class="grid" id="bestGrid"></div>
+</div></div>
+<div class="band"><div class="wrap split">
+<img src="img/eliyahu.jpg" alt="אליהו בכרם, כובע קש וחולצה משובצת" loading="lazy">
+<div style="display:grid;gap:18px">
+<h2>אליהו עדיין קם בחמש</h2>
+<p>את המשק הקים אביו, יוסף, ב-1948. אליהו גדל בין השורות, העביר את המשק לאדמת הבזלת של הגולן, והיום הנכדים כבר עוזרים בקציר. שלושה דורות של עבודה בידיים, בלי קיצורי דרך.</p>
+<div class="years"><div><b>1948</b><span>החלקה הראשונה</span></div><div><b>1975</b><span>עולים לגולן</span></div><div><b>1988</b><span>המחלבה נפתחת</span></div><div><b>היום</b><span>הדור השלישי</span></div></div>
+<a class="link" href="#story" style="justify-self:start">לסיפור המלא</a>
+</div>
+</div></div>
+<div class="band straw"><div class="wrap">
+<div class="sec-head"><h2>מהשדה לשולחן</h2><p class="muted">שום דבר בדוכן לא מגיע ממפעל.</p></div>
+<div class="lines" id="lines"></div>
+</div></div>
+<div class="band"><div class="wrap split">
+<div style="display:grid;gap:18px">
+<h2>בואו לבקר, לאפות ולקצור</h2>
+<p>הדוכן הוא רק ההתחלה. בימי שישי אופים איתנו לחם בתנור של המשק, פעם בחודש מכינים גבינה עם אליהו, ובמאי-יוני יוצאים לקציר משפחות.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#visit">שעות ומפה</a><a class="btn ghost" href="#shop-workshops"><span>להזמנת סדנה</span></a></div>
+</div>
+<img src="img/counter.jpg" alt="הדלפק של המשק עם לחם, גבינות וצנצנות ושלט הלוגו" loading="lazy">
+</div></div>
+<div class="band soil"><div class="wrap">
+<h2 style="margin-bottom:28px">ארבעה דברים שלא משתנים</h2>
+<div class="values" id="values"></div>
+</div></div>
+</section>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-stone-50 border-t">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:text-yellow-600 hover:bg-stone-100">בית</a>
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:text-yellow-600 hover:bg-stone-100">הסיפור שלנו</a>
-                <a href="#shop" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:text-yellow-600 hover:bg-stone-100">החנות</a>
-                <a href="#info" class="block px-3 py-2 rounded-md text-base font-medium text-stone-700 hover:text-yellow-600 hover:bg-stone-100">צור קשר</a>
-            </div>
-        </div>
-    </nav>
+<!-- SHOP -->
+<section class="view band" id="v-shop" hidden><div class="wrap">
+<h1>החנות</h1>
+<p class="muted" style="margin-top:8px">כל מה שיש בדוכן, ועוד קצת. נאסף בבוקר, נשלח בחמישי.</p>
+<div class="tools">
+<div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<label class="field"><span class="muted" style="font-weight:400">חיפוש</span><input id="q" type="search" placeholder="גבינה, לחם, סדנה..."></label>
+<label class="field"><span class="muted" style="font-weight:400">מיון</span><select id="sort"><option value="pop">הכי אהובים</option><option value="low">מחיר: מהנמוך</option><option value="high">מחיר: מהגבוה</option></select></label>
+</div>
+</div>
+<div class="grid" id="shopGrid"></div>
+<p id="empty" class="muted" hidden style="padding:40px 0;text-align:center">לא מצאנו את זה בדוכן. נסו מילה אחרת או <button class="x" id="clearQ">נקו את החיפוש</button></p>
+</div></section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-bg h-[70vh] flex items-center justify-center text-center px-4 overflow-hidden">
-        <img src="https://pic1.calcalist.co.il/picserver3/crop_images/2021/12/21/HJOcLvkot/HJOcLvkot_0_92_2835_1595_0_x-large.jpg" alt="אליהו על הטרקטור" class="absolute inset-0 w-full h-full object-cover z-0">
-        <div class="bg-black/30 p-8 rounded-xl backdrop-blur-sm max-w-4xl relative z-10">
-            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-lg">משק אליהו</h1>
-            <p class="text-xl md:text-2xl text-stone-100 mb-8 font-light">חקלאות שורשית ברמת הגולן מאז 1948</p>
-            <a href="#shop" class="bg-yellow-500 hover:bg-yellow-400 text-stone-900 font-bold py-4 px-10 rounded-full transition transform hover:scale-105 shadow-xl inline-flex items-center gap-2">
-                לחנות המשק
-                <i class="fa-solid fa-arrow-left"></i>
-            </a>
-        </div>
-    </section>
+<!-- PRODUCT -->
+<section class="view band" id="v-product" hidden><div class="wrap" id="productWrap"></div></section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold text-stone-800 mb-6 inline-block border-b-4 border-yellow-500 pb-2">הסיפור של אליהו</h2>
-            <p class="text-lg text-stone-600 mb-4 leading-relaxed">
-                בפסגות הגבוהות של מרום גולן, היכן שהאוויר צלול והאדמה פורייה, שוכן משק אליהו. הכל התחיל בשנת 1948, כשאליהו עלה על הטרקטור הראשון וחרש את התלם הראשון באדמת הבזלת.
-            </p>
-            <p class="text-lg text-stone-600 mb-8 leading-relaxed">
-                מאז ועד היום, אנו שומרים על המסורת החקלאית, מגדלים חיטה זהובה ותוצרת איכותית באהבה גדולה. המשק הפך לסמל של התיישבות, עבודת כפיים וחיבור לטבע.
-            </p>
-            <div class="flex justify-center gap-8">
-                <div class="flex items-center gap-2 text-stone-700">
-                    <i class="fa-solid fa-location-dot text-yellow-600 text-xl"></i>
-                    <span class="text-lg font-medium">מרום גולן</span>
-                </div>
-                <div class="flex items-center gap-2 text-stone-700">
-                    <i class="fa-solid fa-tractor text-yellow-600 text-xl"></i>
-                    <span class="text-lg font-medium">נוסד ב-1948</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- BOXES -->
+<section class="view" id="v-boxes" hidden>
+<div class="band"><div class="wrap">
+<h1>מארזים</h1>
+<p class="muted" style="margin-top:8px;max-width:620px">חתיכה מהמשק, ארוזה ביד בקש ובקראפט. לחגים, למתנה, או סתם כי מגיע. כל מארז יוצא עם כרטיס ברכה בכתב יד.</p>
+<div class="grid" id="boxGrid" style="margin-top:32px"></div>
+</div></div>
+<div class="band soil"><div class="wrap split" style="align-items:start">
+<div style="display:grid;gap:14px"><h2>מתנות לעובדים וללקוחות</h2><p class="muted">מ-20 מארזים ומעלה, עם כרטיס ממותג ושם החברה. אספקה גם למסעדות בגולן ובגליל, פעמיים בשבוע.</p><p class="muted">הזמנות לחג עד שלושה שבועות מראש.</p></div>
+<form id="bizForm" class="card" style="padding:22px;gap:12px;color:var(--ink)" novalidate>
+<label class="field">שם החברה<input name="co" required autocomplete="organization"></label>
+<div class="two"><label class="field">איש קשר<input name="name" required autocomplete="name"></label><label class="field">טלפון<input name="tel" type="tel" required autocomplete="tel" dir="ltr"></label></div>
+<label class="field">כמות משוערת<select name="qty"><option>20-50 מארזים</option><option>50-150 מארזים</option><option>150+ מארזים</option><option>אספקה למסעדה</option></select></label>
+<button class="btn" type="submit">שליחת פנייה</button>
+<p class="demo" id="bizMsg" hidden></p>
+</form>
+</div></div>
+</section>
 
-    <!-- Shop Section -->
-    <section id="shop" class="py-20 bg-stone-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-stone-800 mb-4">חנות המזכרות</h2>
-                <p class="text-xl text-stone-600">קחו איתכם הביתה חתיכה ממשק אליהו</p>
-            </div>
+<!-- STORY -->
+<section class="view" id="v-story" hidden>
+<div class="band"><div class="wrap split">
+<div style="display:grid;gap:18px">
+<span class="hand" style="font-size:32px;color:var(--goldink)">מאז 1948</span>
+<h1>הסיפור שלנו</h1>
+<p style="font-family:'David Libre',serif;font-size:21px;line-height:1.7">משק אליהו אינו רק מקום גיאוגרפי, אלא עוגן של זמן. המשק, שנוסד בשנת 1948 על ידי אביו של אליהו שם-טוב, ממשיך מסורת של אהבת הארץ דרך הידיים והרגליים. אנו מציעים חזרה לפשטות המקודשת: חיבור לאדמה, עשייה כנה וטעמים של בית.</p>
+</div>
+<img src="img/eliyahu.jpg" alt="אליהו בכרם" loading="lazy">
+</div></div>
+<div class="band straw"><div class="wrap">
+<h2 style="margin-bottom:28px">שלושה דורות</h2>
+<div class="lines" id="timeline"></div>
+</div></div>
+<div class="band soil"><div class="wrap" style="max-width:760px;text-align:center;display:grid;gap:20px">
+<h2>ברית האדמה והאדם</h2>
+<p style="font-family:'David Libre',serif;font-size:21px;line-height:1.8">בעולם שמודד הצלחה במהירות, אנחנו בוחרים למדוד אותה בעומק. משק אליהו לא הוקם כדי להיות מפעל. הוא הוקם ב-1948 כדי להיות בית. בית לחיטה שצומחת בקצב שלה, לאדמה שדורשת כבוד, ולידיים שלא מפחדות מעמל.</p>
+<p style="font-family:'David Libre',serif;font-size:21px;line-height:1.8">אנחנו לא כאן כדי להמציא את הגלגל, אלא כדי לשמור על הגחלת.</p>
+<p class="hand" style="font-size:40px;color:var(--gold)">אליהו שם-טוב</p>
+</div></div>
+<div class="band"><div class="wrap">
+<div class="split"><img src="img/tractor.jpg" alt="אליהו מוחה זיעה ליד טרקטור ישן" loading="lazy"><img src="img/hands.jpg" alt="ידיים אוחזות שיבולי חיטה" loading="lazy"></div>
+</div></div>
+</section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Product 1 -->
-                <div class="product-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col">
-                    <div class="h-64 bg-stone-200 relative overflow-hidden group">
-                         <!-- Placeholder image -->
-                        <img src="https://i.ibb.co/Pz9Yhf2W/Shirt.jpg" alt="חולצה" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-white font-bold border-2 border-white px-4 py-2">צפה במוצר</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-stone-800 mb-2">חולצת משק אליהו</h3>
-                            <p class="text-stone-600 text-sm mb-4">100% כותנה איכותית עם הדפס הלוגו המאויר.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-4">
-                            <span class="text-2xl font-bold text-yellow-600">₪79</span>
-                            <button onclick="addToCart('חולצת משק אליהו')" class="bg-stone-800 text-white px-4 py-2 rounded hover:bg-stone-700 transition">
-                                <i class="fa-solid fa-cart-plus ml-1"></i> הוסף
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<!-- VISIT -->
+<section class="view" id="v-visit" hidden>
+<div class="band"><div class="wrap">
+<h1>בואו לבקר</h1>
+<p class="muted" style="margin-top:8px;max-width:620px">הדוכן הוא רק ההתחלה. מעבר לו יש שדה, תנור, מחלבה ומטע. הכול פתוח לכם.</p>
+<div class="map" role="img" aria-label="מפת המשק: השדה הצפוני, מטע התאנים, הדוכן, המאפייה, המחלבה והחניה" style="margin-top:28px">
+<div style="top:16px;right:16px;width:56%;height:44%;background:repeating-linear-gradient(90deg,#D9BB72 0 10px,#CFAE5E 10px 13px);justify-content:flex-start"><span class="lab">השדה הצפוני · חיטה</span></div>
+<div style="top:16px;left:16px;width:34%;height:44%;background:radial-gradient(circle,#8C7B4E 5px,transparent 6px) 0 0/28px 28px,#D8C9A0;justify-content:flex-start"><span class="lab">מטע התאנים</span></div>
+<div style="top:57%;right:3%;width:18%;height:20%;background:#2B2420;color:#F4ECDD;flex-direction:column;border-bottom:4px solid #C9962E"><b style="font-family:'David Libre',serif;font-size:17px">הדוכן</b><small>אתם כאן</small></div>
+<div style="top:57%;right:24%;width:14%;height:20%;background:#6E5A48;color:#F4ECDD">המאפייה</div>
+<div style="top:57%;right:41%;width:14%;height:20%;background:#6E5A48;color:#F4ECDD">המחלבה</div>
+<div style="top:57%;left:4%;width:28%;height:20%;border:2px dashed #6E5A48;color:#2B2420">חניה</div>
+<div style="bottom:0;left:0;right:0;height:11%;background:#C4A57A;color:#2B2420;justify-content:space-between;padding:0 14px;font-size:12px"><span>כניסה מכביש 98, בשלט העץ</span><span>דרך העפר של המשק</span></div>
+</div>
+<div class="values" style="margin-top:32px">
+<div><b>שעות פתיחה</b><p>א׳-ה׳ 8:00-18:00<br>ו׳ וערבי חג 7:00-14:00<br>שבת סגור</p></div>
+<div><b>איך מגיעים</b><p>דרך השדות 12, רמת הגולן. מכביש 98 פונים בשלט העץ של המשק.</p></div>
+<div><b>נגישות</b><p>הדוכן והשביל לשדה נגישים לכיסאות גלגלים. חניית נכים ליד הכניסה.</p></div>
+<div><b>קבוצות</b><p>עד 25 איש, בתיאום מראש בוואטסאפ <span dir="ltr">050-555-1948</span>.</p></div>
+</div>
+</div></div>
+<div class="band straw"><div class="wrap">
+<div class="sec-head"><h2>סדנאות וסיורים</h2><a class="link" href="#shop-workshops">כל הסדנאות בחנות</a></div>
+<div class="grid" id="wsGrid"></div>
+</div></div>
+</section>
 
-                <!-- Product 2 -->
-                <div class="product-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col">
-                    <div class="h-64 bg-stone-200 relative overflow-hidden group">
-                        <img src="https://i.ibb.co/bjK6TgQP/Hat.jpg" alt="כובע" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-white font-bold border-2 border-white px-4 py-2">צפה במוצר</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-stone-800 mb-2">כובע מצחייה</h3>
-                            <p class="text-stone-600 text-sm mb-4">להגנה מושלמת מהשמש של הגולן.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-4">
-                            <span class="text-2xl font-bold text-yellow-600">₪45</span>
-                            <button onclick="addToCart('כובע מצחייה')" class="bg-stone-800 text-white px-4 py-2 rounded hover:bg-stone-700 transition">
-                                <i class="fa-solid fa-cart-plus ml-1"></i> הוסף
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<!-- RECIPES -->
+<section class="view" id="v-recipes" hidden>
+<div class="band"><div class="wrap">
+<h1>מהמטבח של אליהו</h1>
+<p class="muted" style="margin-top:8px">מתכונים פשוטים ממה שיש בדוכן. בלי מכשירים, בלי קיצורי דרך.</p>
+<img src="img/table.jpg" alt="שולחן עץ עם גבינות, לחם וצנצנות ריבה" style="width:100%;height:clamp(200px,32vw,380px);object-fit:cover;margin:28px 0">
+<div class="split" id="recipeList" style="align-items:start"></div>
+<p class="straw" style="padding:16px 20px;margin-top:32px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="hand" style="font-size:32px">הטיפ של אליהו</span><span>את הגבינה מוציאים מהמקרר חצי שעה לפני. גבינה קרה לא מספרת כלום.</span></p>
+</div></div>
+</section>
 
-                <!-- Product 3 -->
-                <div class="product-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col">
-                    <div class="h-64 bg-stone-200 relative overflow-hidden group">
-                        <img src="https://i.ibb.co/NnKFPSpH/image.png" alt="ספל" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-white font-bold border-2 border-white px-4 py-2">צפה במוצר</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-stone-800 mb-2">ספל קרמיקה</h3>
-                            <p class="text-stone-600 text-sm mb-4">לקפה של בוקר מול השדות.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-4">
-                            <span class="text-2xl font-bold text-yellow-600">₪35</span>
-                            <button onclick="addToCart('ספל קרמיקה')" class="bg-stone-800 text-white px-4 py-2 rounded hover:bg-stone-700 transition">
-                                <i class="fa-solid fa-cart-plus ml-1"></i> הוסף
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<!-- CHECKOUT -->
+<section class="view band" id="v-checkout" hidden><div class="wrap">
+<h1>סיום הזמנה</h1>
+<form class="co" id="coForm" novalidate style="margin-top:24px">
+<div>
+<fieldset id="fsShip"><legend>איך זה מגיע אליכם</legend>
+<label class="opt"><input type="radio" name="ship" value="pickup" checked><span><b>איסוף מהדוכן · חינם</b><span class="muted">דרך השדות 12, רמת הגולן. מוכן מ-10:00 ביום שבחרתם.</span></span></label>
+<label class="opt"><input type="radio" name="ship" value="north"><span><b>משלוח לגולן ולגליל · 25 ₪</b><span class="muted">בימי חמישי, בין 12:00 ל-18:00.</span></span></label>
+<label class="opt"><input type="radio" name="ship" value="il"><span><b>משלוח לכל הארץ בשליח · 45 ₪</b><span class="muted">2-4 ימי עסקים. מוצרים טריים נארזים בצידנית.</span></span></label>
+<p class="muted" style="font-size:14px">משלוח חינם בהזמנה מעל 250 ₪.</p>
+<label class="field" id="dayField">יום<select name="day" id="daySel"></select></label>
+<label class="field" id="addrField" hidden>כתובת למשלוח<input name="addr" autocomplete="street-address" placeholder="רחוב, מספר, יישוב"><span class="err" data-for="addr"></span></label>
+</fieldset>
+<fieldset><legend>פרטים</legend>
+<div class="two">
+<label class="field">שם מלא<input name="name" autocomplete="name" required><span class="err" data-for="name"></span></label>
+<label class="field">טלפון<input name="tel" type="tel" autocomplete="tel" dir="ltr" required><span class="err" data-for="tel"></span></label>
+</div>
+<label class="field">אימייל<input name="email" type="email" autocomplete="email" dir="ltr"><span class="err" data-for="email"></span></label>
+<label class="opt" style="align-items:center"><input type="checkbox" name="gift" id="giftChk"><span><b>זו מתנה</b><span class="muted">נצרף כרטיס ברכה בכתב יד, בלי מחירים.</span></span></label>
+<label class="field" id="giftField" hidden>מה לכתוב בכרטיס<textarea name="giftText" maxlength="200"></textarea></label>
+<label class="field">הערות לאליהו<textarea name="notes" placeholder="למשל: גבינה פחות מלוחה, להשאיר ליד הדלת"></textarea></label>
+</fieldset>
+<fieldset><legend>תשלום</legend>
+<label class="opt"><input type="radio" name="pay" value="card" checked><span><b>כרטיס אשראי</b><span class="muted">בגרסה האמיתית ייפתח כאן עמוד תשלום מאובטח של חברת הסליקה.</span></span></label>
+<label class="opt"><input type="radio" name="pay" value="bit"><span><b>Bit</b><span class="muted">קישור לתשלום יישלח בהודעה.</span></span></label>
+<label class="opt" id="cashOpt"><input type="radio" name="pay" value="cash"><span><b>מזומן או אשראי בדוכן</b><span class="muted">רק באיסוף עצמי.</span></span></label>
+<p class="demo">זה אתר הדגמה לתלמידים. לא נאסף מידע תשלום ולא ייגבה כסף.</p>
+</fieldset>
+</div>
+<aside class="sum" aria-label="סיכום הזמנה"><h3>ההזמנה שלכם</h3><div id="sumLines"></div>
+<div class="r"><span>ביניים</span><span id="sumSub"></span></div>
+<div class="r"><span>משלוח</span><span id="sumShip"></span></div>
+<div class="r t"><span>סה״כ</span><span id="sumTotal"></span></div>
+<button class="btn gold" type="submit" id="placeBtn">ביצוע הזמנה</button>
+<p class="err" id="coErr" hidden></p>
+</aside>
+</form>
+</div></section>
 
-                <!-- Product 4 -->
-                <div class="product-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300 flex flex-col">
-                    <div class="h-64 bg-stone-200 relative overflow-hidden group">
-                        <img src="https://i.ibb.co/cSy8CJKW/Sakit.jpg" alt="שקית מתכלה" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            <span class="text-white font-bold border-2 border-white px-4 py-2">צפה במוצר</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-stone-800 mb-2">שקית מתכלה</h3>
-                            <p class="text-stone-600 text-sm mb-4">שקית רב פעמית חזקה וידידותית לסביבה עם לוגו המשק.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-4">
-                            <span class="text-2xl font-bold text-yellow-600">₪25</span>
-                            <button onclick="addToCart('שקית מתכלה')" class="bg-stone-800 text-white px-4 py-2 rounded hover:bg-stone-700 transition">
-                                <i class="fa-solid fa-cart-plus ml-1"></i> הוסף
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ORDER CONFIRMATION -->
+<section class="view band" id="v-order" hidden><div class="wrap" style="max-width:760px" id="orderWrap"></div></section>
+</main>
 
-    <!-- Info & Contact Section -->
-    <section id="info" class="py-20 bg-stone-800 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
-                
-                <div class="bg-stone-700 p-8 rounded-lg transform hover:-translate-y-2 transition duration-300">
-                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fa-solid fa-clock text-2xl text-stone-900"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">שעות פתיחה</h3>
-                    <p class="text-stone-300">פתוח כל ימות השבוע</p>
-                    <p class="text-2xl font-bold text-yellow-400 mt-2">08:00 - 17:00</p>
-                </div>
+<footer class="site band"><div class="wrap">
+<div class="fgrid">
+<div style="display:grid;gap:12px;align-content:start"><img src="img/logo.png" alt="משק אליהו" style="width:96px"><p>שורשים של פעם. טעם של אמת.<br>משק משפחתי ברמת הגולן, מאז 1948.</p></div>
+<div><h3>החנות</h3><a href="#shop-bakery">מאפייה</a><a href="#shop-dairy">מחלבה</a><a href="#shop-pantry">מזווה</a><a href="#boxes">מארזים</a><a href="#shop-goods">מוצרי המשק</a></div>
+<div><h3>המשק</h3><a href="#story">הסיפור שלנו</a><a href="#visit">בואו לבקר</a><a href="#shop-workshops">סדנאות</a><a href="#recipes">מתכונים</a></div>
+<div><h3>דברו איתנו</h3><p>דרך השדות 12, רמת הגולן</p><p dir="ltr" style="text-align:right">04-555-1948</p><p>וואטסאפ להזמנות: <span dir="ltr">050-555-1948</span></p><p dir="ltr" style="text-align:right">@meshek.eliyahu</p></div>
+</div>
+<p style="margin-top:40px;font-size:13px;color:#B8A68C">אתר הדגמה של משק בדיוני, שנבנה כדוגמה לתלמידים. המוצרים, המחירים והפרטים להמחשה בלבד.</p>
+</div></footer>
 
-                <div class="bg-stone-700 p-8 rounded-lg transform hover:-translate-y-2 transition duration-300">
-                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fa-solid fa-phone text-2xl text-stone-900"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">דברו איתנו</h3>
-                    <p class="text-stone-300">נשמח לענות על כל שאלה</p>
-                    <a href="tel:029558475" class="block text-2xl font-bold text-yellow-400 mt-2 hover:text-white transition">02-9558475</a>
-                </div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+<header><h2 id="dTitle" style="font-size:26px">הסל שלכם</h2><button class="iconx" id="closeCart" aria-label="סגירת הסל">×</button></header>
+<div class="items" id="cartItems"></div>
+<footer id="cartFoot"></footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastOpen">לסל</button></div>
 
-                <div class="bg-stone-700 p-8 rounded-lg transform hover:-translate-y-2 transition duration-300">
-                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fa-solid fa-map-location-dot text-2xl text-stone-900"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">איך מגיעים</h3>
-                    <p class="text-stone-300">משק אליהו</p>
-                    <p class="text-xl font-bold text-yellow-400 mt-2">מרום גולן</p>
-                </div>
+<script>
+{
+const CATS=[['all','הכול'],['bakery','מאפייה'],['dairy','מחלבה'],['pantry','מזווה'],['boxes','מארזים'],['workshops','סדנאות'],['goods','מוצרי המשק']];
+const today=new Date();
+const fmt=d=>d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'});
+const nextDays=(dow,n,from=1)=>{const r=[];const d=new Date(today);d.setDate(d.getDate()+from);while(r.length<n){if(dow.includes(d.getDay()))r.push(new Date(d));d.setDate(d.getDate()+1)}return r};
+const fridays=nextDays([5],4).map(d=>fmt(d)+' · 9:00');
+const cheeseDays=[];{const d=new Date(today.getFullYear(),today.getMonth(),1);while(cheeseDays.length<3){const s=new Date(d);while(s.getDay()!==0)s.setDate(s.getDate()+1);if(s>today)cheeseDays.push(fmt(s)+' · 10:00');d.setMonth(d.getMonth()+1)}}
+const P=[
+{id:'bread',cat:'bakery',name:'לחם של הבוקר',unit:'כיכר · 800 גרם',price:24,img:'bread',pop:1,desc:'מחמצת, קמח מלא מהשדה שלנו, מים ומלח. נאפה כל בוקר בשש בתנור האבן, ויוצא לדוכן חם.',keeps:'3 ימים',store:'בשקית בד, בטמפרטורת החדר',all:'גלוטן',kosher:'פרווה',how:'wheat'},
+{id:'flour',cat:'bakery',name:'קמח חיטה מלא',unit:'שק · 1 ק״ג',price:28,img:'flour',pop:6,desc:'חיטה מהשדה הצפוני, טחונה באבן בקבוצות קטנות. לא מנופה, עם כל הסובין והריח.',keeps:'6 חודשים',store:'בכלי סגור, במקום יבש וקריר',all:'גלוטן',kosher:'פרווה',how:'wheat'},
+{id:'cheese-aged',cat:'dairy',name:'גבינה בשלה',unit:'פרוסה · 300 גרם',price:58,img:'cheese',pop:2,badge:'בשיא העונה',desc:'נכבשת ביד בתבניות קש ומבשילה שלושה עד שישה חודשים במרתף. עמוקה, אגוזית ומעט פיקנטית.',keeps:'4 שבועות',store:'במקרר, עטופה בנייר שעווה',all:'חלב',kosher:'חלבי',how:'milk'},
+{id:'cheese-fresh',cat:'dairy',name:'גבינה טרייה',unit:'גביע · 250 גרם',price:34,img:'table',pop:4,desc:'גבינה רכה מהחליבה של הבוקר. עדינה וחמצמצה, הכי טובה על פרוסת לחם חמה.',keeps:'שבוע',store:'במקרר, בכלי סגור',all:'חלב',kosher:'חלבי',how:'milk'},
+{id:'jam',cat:'pantry',name:'ריבת תאנים',unit:'צנצנת · 300 גרם',price:32,img:'jam',pop:3,desc:'תאני הגולן, סוכר ומעט לימון. מבושלת לאט בסיר נחושת וממולאת ביד, צנצנת אחר צנצנת.',keeps:'שנה סגורה, חודש פתוחה',store:'אחרי פתיחה במקרר',all:'אין',kosher:'פרווה',how:'fig'},
+{id:'figs',cat:'pantry',name:'תאנים טריות',unit:'סלסלה · 500 גרם',price:30,img:'jam',pos:'85% 70%',pop:9,soon:'חוזרות באוגוסט',desc:'קטופות בבוקר, רק פרי בשל לגמרי. בעונה בלבד: אוגוסט עד ספטמבר.',keeps:'3 ימים',store:'במקרר, בשכבה אחת',all:'אין',kosher:'פרווה',how:'fig'},
+{id:'box-hanukkah',cat:'boxes',name:'מארז חנוכה',unit:'ארגז עץ קטן',price:160,img:'basket',pop:5,badge:'לחג הקרוב',gold:1,desc:'כל מה שצריך לשמונה לילות: גבינה בשלה, ריבת תאנים, קמח מלא ללביבות ולחם של הבוקר. ארוז בקש, עם כרטיס בכתב יד.',items:['גבינה בשלה 300 גרם','ריבת תאנים','קמח חיטה מלא ללביבות','לחם של הבוקר','כרטיס ברכה בכתב יד'],keeps:'שבוע (הגבינה)',store:'במקרר אחרי הפתיחה',all:'חלב, גלוטן',kosher:'חלבי'},
+{id:'box-home',cat:'boxes',name:'מארז הבית',unit:'ארגז קראפט',price:120,img:'table',pop:7,desc:'המתנה הכי פשוטה שיש, כל השנה: לחם, גבינה טרייה וריבת תאנים.',items:['לחם של הבוקר','גבינה טרייה','ריבת תאנים','כרטיס ברכה'],keeps:'שבוע',store:'במקרר',all:'חלב, גלוטן',kosher:'חלבי'},
+{id:'box-shavuot',cat:'boxes',name:'מארז שבועות',unit:'ארגז עץ',price:220,img:'giftbox',pop:8,soon:'נפתח להזמנות באפריל',desc:'חג הקציר וחג החלב. החג שלנו. גבינות של אביב, לחם מהחיטה החדשה וצרור חיטה מהשדה.',items:['גבינה בשלה וגבינה טרייה','לחם מהחיטה החדשה','ריבת תאנים','צרור חיטה מהשדה'],keeps:'שבוע',store:'במקרר',all:'חלב, גלוטן',kosher:'חלבי'},
+{id:'box-roshhashana',cat:'boxes',name:'מארז ראש השנה',unit:'ארגז קראפט',price:190,img:'flatlay',pop:12,soon:'חוזר באוגוסט',desc:'ריבת תאנים, גבינה בשלה, לחם וקמח מלא לעוגת החג.',items:['ריבת תאנים','גבינה בשלה','לחם של הבוקר','קמח מלא'],keeps:'שבוע',store:'במקרר',all:'חלב, גלוטן',kosher:'חלבי'},
+{id:'ws-bread',cat:'workshops',name:'סדנת לחם',unit:'שעתיים · ימי שישי',price:140,img:'flour',pos:'50% 40%',pop:10,opts:fridays,optLabel:'מועד',desc:'לשים, מקפלים ואופים בתנור של המשק. חוזרים הביתה עם כיכר חמה ומחמצת משלכם.',ws:1},
+{id:'ws-cheese',cat:'workshops',name:'סדנת גבינה',unit:'שלוש שעות · פעם בחודש',price:180,img:'cheese',pop:11,opts:cheeseDays,optLabel:'מועד',desc:'מהחלב של הבוקר ועד גבינה טרייה, עם אליהו במחלבה. כולל טעימות מהמרתף.',ws:1},
+{id:'ws-harvest',cat:'workshops',name:'קציר משפחות',unit:'שעה וחצי · מאי-יוני',price:40,img:'hands',pop:13,soon:'בעונת הקציר',desc:'מגל, שיבולים ושק קטן של חיטה לכל ילד. המחיר לילד, מבוגרים מצטרפים חינם.',ws:1},
+{id:'tee',cat:'goods',name:'חולצת המשק',unit:'כותנה אפורה כהה',price:99,img:'tee',pop:14,opts:['S','M','L','XL'],optLabel:'מידה',desc:'הדפס גדול של הלוגו על כותנה רכה. נלבשת בשדה ובעיר.'},
+{id:'cap',cat:'goods',name:'כובע המשק',unit:'חאקי, פאץ׳ רקום',price:89,img:'cap',pop:15,desc:'כובע כותנה עם פאץ׳ רקום של אליהו. מגן מהשמש של הגולן.'},
+{id:'tote',cat:'goods',name:'תיק בד',unit:'קנבס טבעי',price:59,img:'tote',pop:16,desc:'התיק שיוצא מהדוכן. חזק מספיק לכיכר, שתי גבינות וצנצנת.'},
+{id:'mug',cat:'goods',name:'ספל המשק',unit:'קרמיקה לבנה',price:49,img:'mug',pop:17,desc:'לקפה של חמש בבוקר.'},
+{id:'apron',cat:'goods',name:'סינר עבודה',unit:'קנבס ורצועות עור',price:129,img:'apron',pop:18,desc:'הסינר של צוות הדוכן, עם הלוגו רקום בחזה וכיס גדול.'},
+{id:'board',cat:'goods',name:'קרש חיתוך עץ זית',unit:'35×25 ס״מ',price:149,img:'board',pop:19,desc:'עץ זית מלא, הלוגו צרוב בפינה. להגשת גבינות ולחם.'},
+{id:'breadbag',cat:'goods',name:'שקית לחם מפשתן',unit:'רב פעמית',price:45,img:'breadbag',pop:20,desc:'פשתן טבעי עם שרוך. שומרת על הקרום פריך יום נוסף.'},
+{id:'patch',cat:'goods',name:'פאץ׳ רקום',unit:'8 ס״מ',price:25,img:'patch',pop:21,desc:'לתפור על תיק, ג׳קט או כובע.'}];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const HOW={wheat:['חיטה ← קמח ← לחם','flour',[['זריעה','בנובמבר, עם הגשם הראשון'],['קציר','מאי-יוני, ביד ובמגל'],['טחינה','באבן, בקבוצות קטנות'],['אפייה','כל בוקר בשש']]],
+milk:['חלב ← גבינה','cheese',[['חליבה','כל בוקר, לפני הזריחה'],['החמצה','במחמצת ביתית'],['כבישה','ביד, בתבניות קש'],['הבשלה','3 עד 6 חודשים במרתף']]],
+fig:['תאנה ← ריבה','jam',[['קטיף','אוגוסט-ספטמבר'],['מיון','רק פרי בשל לגמרי'],['בישול','לאט, בסיר נחושת'],['מילוי','ביד, צנצנת אחר צנצנת']]]};
+const SEASON=[['חיטה','111120000011','זריעה עם הגשם הראשון','קציר ביד'],['קמח טחון באבן','111111221111','זמין בדוכן','קמח חדש מהקציר'],['לחם של הבוקר','222222222222','','כל בוקר בשש'],['גבינות טריות','122222111111','זמינות בדוכן','גבינות של אביב'],['גבינות בשלות','211111112222','זמינות בדוכן','בשיא ההבשלה'],['תאנים טריות','000000022000','','ישר מהמטע'],['ריבת תאנים','111111112211','זמינה בדוכן','מהבישול החדש']];
+const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ils=n=>n.toLocaleString('he-IL')+' ₪';
+const $=s=>document.querySelector(s);
 
-            </div>
-            
-            <!-- Map Placeholder -->
-            <div class="mt-16 rounded-xl overflow-hidden shadow-2xl h-80 bg-stone-600 flex items-center justify-center relative group">
-                <img src="https://images.unsplash.com/photo-1464295440335-ee082a75ccca?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" class="w-full h-full object-cover opacity-50 group-hover:opacity-40 transition" alt="מפת הגולן">
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                    <i class="fa-solid fa-location-dot text-5xl text-yellow-500 mb-4 animate-bounce"></i>
-                    <span class="text-2xl font-bold">מרום גולן - לחץ לניווט</span>
-                </div>
-            </div>
-        </div>
-    </section>
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('me-cart')||'[]').filter(l=>byId[l.id])}catch(e){}
+const save=()=>{try{localStorage.setItem('me-cart',JSON.stringify(cart))}catch(e){}};
+const sub=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.q,0);
+const count=()=>cart.reduce((s,l)=>s+l.q,0);
+const needsShip=()=>cart.some(l=>!byId[l.id].ws);
+function addToCart(id,q=1,opt=''){const p=byId[id];if(!p||p.soon)return;const l=cart.find(x=>x.id===id&&x.opt===opt);if(l)l.q+=q;else cart.push({id,q,opt});save();renderCart();toast(`${p.name} נוסף לסל`)}
+function setQ(i,q){if(q<=0)cart.splice(i,1);else cart[i].q=q;save();renderCart();if(location.hash==='#checkout')renderSummary()}
+const FREE=250;
+function renderCart(){
+$('#cartN').textContent=count();
+if(!cart.length){$('#cartItems').innerHTML='<div style="padding:48px 0;text-align:center;display:grid;gap:14px;justify-items:center"><img src="img/logo.png" alt="" style="width:90px;opacity:.85"><p>הסל עדיין ריק.</p><a class="btn" href="#shop" data-close>לחנות</a></div>';$('#cartFoot').innerHTML='';return}
+$('#cartItems').innerHTML=cart.map((l,i)=>{const p=byId[l.id];return `<div class="ci"><img src="img/${p.img}.jpg" alt=""><div><b>${esc(p.name)}</b><span class="muted" style="font-size:13px">${esc(l.opt||p.unit)}</span><div style="display:flex;gap:10px;align-items:center;margin-top:6px"><span class="qty"><button data-q="${i}" data-d="-1" aria-label="הפחתה">−</button><output>${l.q}</output><button data-q="${i}" data-d="1" aria-label="הוספה">+</button></span><button class="x" data-rm="${i}">הסרה</button></div></div><span class="price" style="font-size:18px">${ils(p.price*l.q)}</span></div>`}).join('');
+const s=sub(),left=Math.max(0,FREE-s);
+$('#cartFoot').innerHTML=`${needsShip()?`<div class="ship">${left?`עוד <b>${ils(left)}</b> למשלוח חינם`:'<b>יש לכם משלוח חינם</b>'}<div class="meter"><i style="width:${Math.min(100,s/FREE*100)}%"></i></div></div>`:''}<div class="sum" style="position:static;padding:0;border:0;background:none"><div class="r t" style="border:0;padding:0"><span>ביניים</span><span>${ils(s)}</span></div></div><a class="btn gold" href="#checkout" data-close>להזמנה</a>`;
+}
+const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
+function openCart(){lastFocus=document.activeElement;drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');$('#closeCart').focus()}
+function closeCart(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');if(lastFocus)lastFocus.focus()}
+$('#openCart').onclick=openCart;$('#closeCart').onclick=closeCart;scrim.onclick=closeCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))closeCart()});
+drawer.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;if(t.dataset.q!==undefined){const i=+t.dataset.q;setQ(i,cart[i].q+ +t.dataset.d)}else if(t.dataset.rm!==undefined)setQ(+t.dataset.rm,0);else if(t.hasAttribute('data-close'))closeCart()});
+let tt;function toast(m){$('#toastMsg').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2800)}
+$('#toastOpen').onclick=()=>{$('#toast').classList.remove('on');openCart()};
 
-    <!-- Footer -->
-    <footer class="bg-stone-900 text-stone-400 py-8 border-t border-stone-800">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-4 md:mb-0">
-                <span class="font-bold text-lg text-stone-200">משק אליהו</span> &copy; 2025 כל הזכויות שמורות
-            </div>
-            <div class="flex space-x-6 space-x-reverse">
-                <a href="#" class="hover:text-yellow-500 transition"><i class="fa-brands fa-facebook text-xl"></i></a>
-                <a href="#" class="hover:text-yellow-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
-                <a href="#" class="hover:text-yellow-500 transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
-            </div>
-        </div>
-    </footer>
+/* cards */
+function card(p){const st=p.soon?`<span class="badge">${esc(p.soon)}</span>`:p.badge?`<span class="badge ${p.gold?'gold':''}">${esc(p.badge)}</span>`:'';
+const act=p.soon?`<button class="add" disabled>בקרוב</button>`:p.opts?`<a class="add" style="display:inline-flex;align-items:center;text-decoration:none" href="#product-${p.id}">בחירה</a>`:`<button class="add" data-add="${p.id}">הוספה לסל</button>`;
+return `<article class="card"><a class="ph" href="#product-${p.id}" tabindex="-1">${st}<img src="img/${p.img}.jpg" alt="${esc(p.name)}" loading="lazy" style="object-position:${p.pos||'center'}"></a><div class="bd"><h3><a href="#product-${p.id}">${esc(p.name)}</a></h3><span class="muted" style="font-size:14px">${esc(p.unit)}</span><div class="row"><span class="price">${ils(p.price)}</span>${act}</div></div></article>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){addToCart(b.dataset.add)}});
 
-    <!-- Simple Cart Notification & Logic -->
-    <div id="toast" class="fixed bottom-5 left-5 bg-stone-800 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 transition-transform duration-300 flex items-center gap-3 z-50">
-        <i class="fa-solid fa-check-circle text-green-500 text-xl"></i>
-        <div>
-            <h4 class="font-bold text-sm">המוצר נוסף לסל!</h4>
-            <p id="toast-message" class="text-xs text-stone-300">פריט חדש מחכה לך</p>
-        </div>
-    </div>
+/* home */
+const m=today.getMonth();$('#monthName').textContent=MONTHS[m];
+$('#season').innerHTML=SEASON.filter(r=>r[1][m]!=='0').sort((a,b)=>b[1][m]-a[1][m]).slice(0,4).map(r=>`<div><b>${esc(r[0])}</b><span class="muted">${esc(r[1][m]==='2'?r[3]:r[2]||'זמין בדוכן')}</span></div>`).join('');
+{const f=byId['box-hanukkah'];$('#featureBox').innerHTML=`<img src="img/${f.img}.jpg" alt="ארגז עץ עם גבינה, ריבה, לחם ושיבולים" loading="lazy"><div class="in"><span class="hand" style="font-size:30px;color:var(--goldink)">${esc(f.badge)}</span><h2>${esc(f.name)}</h2><p>${esc(f.desc)}</p><ul class="list">${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="price" style="font-size:30px">${ils(f.price)}</span><button class="btn gold" data-add="${f.id}">הוספה לסל</button><a class="link" href="#boxes">כל המארזים</a></div></div>`}
+$('#bestGrid').innerHTML=P.filter(p=>!p.soon&&!p.ws).sort((a,b)=>a.pop-b.pop).slice(0,4).map(card).join('');
+const lineHTML=k=>{const [t,img,st]=HOW[k];return `<div class="line"><img src="img/${img}.jpg" alt="" loading="lazy"><div><h3>${t}</h3><div class="steps">${st.map(s=>`<div><b>${s[0]}</b><span class="muted">${s[1]}</span></div>`).join('')}</div></div></div>`};
+$('#lines').innerHTML=['wheat','milk','fig'].map(lineHTML).join('');
+$('#values').innerHTML=[['סבלנות','הגבינה מבשילה בזמן שלה.'],['כנות','מה שכתוב זה מה שיש.'],['כבוד לאדמה','לוקחים ממנה רק מה שהיא נותנת.'],['בית','כל מי שנכנס הוא אורח.']].map(v=>`<div><b>${v[0]}</b><q>${v[1]}</q></div>`).join('');
+$('#timeline').innerHTML=[['1948','החלקה הראשונה','יוסף שם-טוב, אביו של אליהו, חורש חלקת חיטה ראשונה בגליל העליון.'],['1958','אליהו נולד','גדל בין השורות. בגיל שבע ידע לפי הצבע מתי החיטה מוכנה.'],['1975','עולים לגולן','המשפחה מעבירה את המשק לאדמת הבזלת של רמת הגולן.'],['1988','אליהו מוביל','יוסף מעביר את המפתחות. אליהו מקים את המחלבה.'],['2006','הדוכן נפתח','שולחן עץ אחד בשער המשק. היום הוא הדלפק שלנו.'],['היום','הדור השלישי','הנכדים עוזרים בקציר ובאפייה. אליהו עדיין קם בחמש.']].map(e=>`<div class="line" style="grid-template-columns:110px minmax(0,1fr)"><b style="font:700 32px 'David Libre',serif;color:var(--goldink)">${e[0]}</b><div><h3>${e[1]}</h3><p class="muted">${e[2]}</p></div></div>`).join('');
+$('#boxGrid').innerHTML=P.filter(p=>p.cat==='boxes').map(card).join('');
+$('#wsGrid').innerHTML=P.filter(p=>p.cat==='workshops').map(card).join('');
 
-    <script>
-        let cartCount = 0;
+/* recipes */
+const REC=[{n:'הטוסט של אליהו',meta:'10 דקות · 2 מנות',ing:['2 פרוסות עבות מלחם של הבוקר','100 גרם גבינה בשלה, פרוסה דק','2 כפות ריבת תאנים','כף שמן זית','פלפל שחור גרוס'],st:['קולים את הלחם במחבת עם שמן הזית, עד שהוא מזהיב.','מורחים ריבה ומניחים את הגבינה מעל.','מכסים לדקה עד שהגבינה מתרככת, ומפזרים פלפל.'],buy:['bread','cheese-aged','jam']},
+{n:'סלט תאנים וגבינה טרייה',meta:'15 דקות · 4 מנות',ing:['8 תאנים טריות, חצויות (מחוץ לעונה: 3 כפות ריבת תאנים)','250 גרם גבינה טרייה','חופן עלי רוקט','2 כפות שמן זית','כפית סילאן ומלח גס'],st:['מסדרים את הרוקט בצלחת רחבה.','מניחים תאנים וכפות גבינה לסירוגין.','מזלפים שמן וסילאן, ומפזרים מלח רגע לפני ההגשה.'],buy:['cheese-fresh','jam']}];
+$('#recipeList').innerHTML=REC.map((r,i)=>`<article style="display:grid;gap:14px"><div style="border-bottom:2px solid var(--gold);padding-bottom:10px"><h2 style="font-size:30px">${r.n}</h2><span class="muted">${r.meta}</span></div><div><h3 style="font-size:18px;margin-bottom:6px">מצרכים</h3><ul class="list">${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3 style="font-size:18px;margin-bottom:6px">הכנה</h3><ol style="margin:0;padding-inline-start:20px;display:grid;gap:6px">${r.st.map(x=>`<li>${x}</li>`).join('')}</ol></div><button class="btn" data-recipe="${i}" style="justify-self:start">המצרכים מהמשק לסל · ${ils(r.buy.reduce((s,id)=>s+byId[id].price,0))}</button></article>`).join('');
+$('#recipeList').addEventListener('click',e=>{const b=e.target.closest('[data-recipe]');if(!b)return;REC[+b.dataset.recipe].buy.forEach(id=>{const l=cart.find(x=>x.id===id&&!x.opt);if(l)l.q++;else cart.push({id,q:1,opt:''})});save();renderCart();toast('המצרכים נוספו לסל')});
 
-        function addToCart(productName) {
-            // Update logic
-            cartCount++;
-            const badge = document.getElementById('cart-count');
-            badge.innerText = cartCount;
-            badge.classList.remove('opacity-0');
-            badge.classList.add('cart-badge');
-            
-            // Remove animation class after it plays
-            setTimeout(() => {
-                badge.classList.remove('cart-badge');
-            }, 500);
+/* shop */
+let cat='all';
+$('#chips').innerHTML=CATS.map(c=>`<button class="chip" data-cat="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;history.replaceState(null,'',cat==='all'?'#shop':'#shop-'+cat);renderShop()}});
+function renderShop(){document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===cat));
+const q=$('#q').value.trim(),so=$('#sort').value;
+let list=P.filter(p=>(cat==='all'||p.cat===cat)&&(!q||(p.name+p.desc+p.unit).includes(q)));
+list.sort(so==='low'?(a,b)=>a.price-b.price:so==='high'?(a,b)=>b.price-a.price:(a,b)=>(!!a.soon-!!b.soon)||a.pop-b.pop);
+$('#shopGrid').innerHTML=list.map(card).join('');$('#empty').hidden=!!list.length}
+$('#q').addEventListener('input',renderShop);$('#sort').addEventListener('change',renderShop);$('#clearQ').onclick=()=>{$('#q').value='';cat='all';renderShop()};
 
-            // Show Toast
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').innerText = productName;
-            toast.classList.remove('translate-y-20');
-            
-            // Hide Toast
-            setTimeout(() => {
-                toast.classList.add('translate-y-20');
-            }, 3000);
-        }
+/* product */
+function renderProduct(id){const p=byId[id];if(!p){location.hash='#shop';return}
+const c=CATS.find(x=>x[0]===p.cat);
+const how=p.how?`<div style="margin-top:56px">${lineHTML(p.how)}</div>`:'';
+const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id&&!x.soon).slice(0,4);
+$('#productWrap').innerHTML=`<p class="crumb"><a href="#shop">החנות</a> / <a href="#shop-${p.cat}">${c[1]}</a> / ${esc(p.name)}</p>
+<div class="pp"><img src="img/${p.img}.jpg" alt="${esc(p.name)}" style="object-position:${p.pos||'center'}"><div class="in">
+${p.soon?`<span class="badge" style="position:static;justify-self:start">${esc(p.soon)}</span>`:p.badge?`<span class="badge gold" style="position:static;justify-self:start">${esc(p.badge)}</span>`:''}
+<h1>${esc(p.name)}</h1><span class="muted">${esc(p.unit)}</span><span class="price" style="font-size:34px">${ils(p.price)}</span><p style="font-size:18px">${esc(p.desc)}</p>
+${p.items?`<ul class="list">${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
+${p.opts?`<label class="field" style="max-width:320px">${p.optLabel}<select id="pOpt">${p.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:''}
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="qty"><button id="pm" aria-label="הפחתה">−</button><output id="pq">1</output><button id="pp" aria-label="הוספה">+</button></span>
+<button class="btn gold" id="pAdd" ${p.soon?'disabled':''}>${p.soon?'עוד לא בעונה':'הוספה לסל'}</button></div>
+${p.keeps?`<dl class="facts"><dt>מחזיק</dt><dd>${esc(p.keeps)}</dd><dt>איך שומרים</dt><dd>${esc(p.store)}</dd><dt>אלרגנים</dt><dd>${esc(p.all)}</dd><dt>כשרות</dt><dd>${esc(p.kosher)} · תעודה מוצגת בדוכן</dd></dl>`:''}
+${p.ws?`<p class="demo">נפגשים בדוכן, דרך השדות 12. קבוצות עד 12 משתתפים. ביטול עד 48 שעות לפני, בלי עלות.</p>`:''}
+</div></div>${how}
+${rel.length?`<div style="margin-top:64px"><h2 style="margin-bottom:24px">עוד מ${c[1]}</h2><div class="grid">${rel.map(card).join('')}</div></div>`:''}`;
+let q=1;const out=$('#pq');$('#pm').onclick=()=>{q=Math.max(1,q-1);out.textContent=q};$('#pp').onclick=()=>{q=Math.min(20,q+1);out.textContent=q};
+$('#pAdd').onclick=()=>addToCart(p.id,q,p.opts?$('#pOpt').value:'')}
 
-        function toggleCart() {
-            if (cartCount === 0) {
-                alert('סל הקניות שלך ריק כרגע');
-            } else {
-                alert(`יש לך ${cartCount} פריטים בסל. המעבר לתשלום יהיה זמין בקרוב!`);
-            }
-        }
-    </script>
+/* checkout */
+const form=$('#coForm');
+function shipCost(){if(!needsShip())return 0;const v=form.ship.value;if(v==='pickup'||sub()>=FREE)return 0;return v==='north'?25:45}
+function fillDays(){const v=form.ship.value;const sel=$('#daySel');
+const days=v==='pickup'?nextDays([0,1,2,3,4,5],6):v==='north'?nextDays([4],3,2):[];
+sel.innerHTML=days.map(d=>`<option>${fmt(d)}</option>`).join('');$('#dayField').hidden=!days.length||!needsShip();
+$('#addrField').hidden=v==='pickup'||!needsShip();$('#cashOpt').hidden=v!=='pickup';if(v!=='pickup'&&form.pay.value==='cash')form.pay.value='card'}
+function renderSummary(){if(!cart.length){$('#sumLines').innerHTML='<p class="muted">הסל ריק. <a class="link" href="#shop">לחנות</a></p>'}else $('#sumLines').innerHTML=cart.map(l=>{const p=byId[l.id];return `<div class="r"><span>${l.q} × ${esc(p.name)}${l.opt?` <span class="muted">(${esc(l.opt)})</span>`:''}</span><span>${ils(p.price*l.q)}</span></div>`}).join('');
+$('#fsShip').hidden=!needsShip();fillDays();
+const s=sub(),sh=shipCost();$('#sumSub').textContent=ils(s);$('#sumShip').textContent=needsShip()?(sh?ils(sh):'חינם'):'אין צורך';$('#sumTotal').textContent=ils(s+sh);$('#placeBtn').disabled=!cart.length}
+form.addEventListener('change',e=>{if(e.target.name==='ship')renderSummary();if(e.target.id==='giftChk')$('#giftField').hidden=!e.target.checked});
+form.addEventListener('submit',e=>{e.preventDefault();const errs={};
+const v=k=>(form[k].value||'').trim();
+if(v('name').length<2)errs.name='כתבו שם מלא';
+if(!/^0\d{1,2}-?\d{3}-?\d{4}$/.test(v('tel').replace(/\s/g,'')))errs.tel='מספר טלפון ישראלי, למשל 050-1234567';
+if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email')))errs.email='כתובת אימייל לא תקינה';
+if(needsShip()&&form.ship.value!=='pickup'&&v('addr').length<5)errs.addr='כתבו רחוב, מספר ויישוב';
+form.querySelectorAll('.err[data-for]').forEach(s=>{s.textContent=errs[s.dataset.for]||''});
+const first=Object.keys(errs)[0];if(first){form[first].focus();$('#coErr').hidden=false;$('#coErr').textContent='יש כמה פרטים לתקן';return}
+$('#coErr').hidden=true;
+const o={no:'ME-'+String(Math.floor(10000+Math.random()*89999)),name:v('name'),lines:cart.map(l=>({...l})),sub:sub(),ship:shipCost(),method:needsShip()?form.ship.value:'ws',day:needsShip()&&form.ship.value!=='il'?$('#daySel').value:'',addr:v('addr'),pay:form.pay.value,gift:form.gift.checked};
+try{sessionStorage.setItem('me-order',JSON.stringify(o))}catch(e){}window._order=o;
+cart=[];save();renderCart();form.reset();$('#giftField').hidden=true;location.hash='#order'});
+
+function renderOrder(){let o=window._order;if(!o){try{o=JSON.parse(sessionStorage.getItem('me-order'))}catch(e){}}
+if(!o){$('#orderWrap').innerHTML='<h1>אין הזמנה להצגה</h1><p style="margin-top:12px"><a class="link" href="#shop">חזרה לחנות</a></p>';return}
+const how=o.method==='pickup'?`איסוף מהדוכן, ${esc(o.day)}, מ-10:00`:o.method==='north'?`משלוח ל${esc(o.addr)}, ${esc(o.day)}, בין 12:00 ל-18:00`:o.method==='il'?`משלוח בשליח ל${esc(o.addr)}, תוך 2-4 ימי עסקים`:'הסדנאות שמורות לכם במועדים שבחרתם';
+const msg=`שלום אליהו, ביצעתי הזמנה ${o.no} באתר. ${o.lines.map(l=>`${l.q} ${byId[l.id].name}${l.opt?' ('+l.opt+')':''}`).join(', ')}. סה"כ ${o.sub+o.ship} ש"ח.`;
+$('#orderWrap').innerHTML=`<img src="img/logo.png" alt="" style="width:110px"><span class="hand" style="font-size:36px;color:var(--goldink);display:block;margin-top:10px">תודה, ${esc(o.name.split(' ')[0])}</span><h1>ההזמנה התקבלה</h1>
+<p style="font-size:18px;margin-top:12px">מספר הזמנה <b dir="ltr">${o.no}</b>. ${how}.</p>
+<div class="sum" style="position:static;margin-top:28px">${o.lines.map(l=>`<div class="r"><span>${l.q} × ${esc(byId[l.id].name)}${l.opt?` (${esc(l.opt)})`:''}</span><span>${ils(byId[l.id].price*l.q)}</span></div>`).join('')}<div class="r"><span>משלוח</span><span>${o.ship?ils(o.ship):'חינם'}</span></div><div class="r t"><span>סה״כ</span><span>${ils(o.sub+o.ship)}</span></div></div>
+<h2 style="font-size:28px;margin-top:36px">מה קורה עכשיו</h2><ol style="display:grid;gap:8px;padding-inline-start:20px;margin-top:12px"><li>אליהו מאשר את ההזמנה בהודעה עד הערב.</li><li>אורזים ביד בבוקר של יום האיסוף או המשלוח, כדי שהלחם יהיה של אותו בוקר.</li>${o.gift?'<li>כרטיס הברכה נכתב ביד ומצורף בלי מחירים.</li>':''}<li>שאלות? וואטסאפ <span dir="ltr">050-555-1948</span>.</li></ol>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn" id="copyMsg">העתקת הודעה לאליהו</button><a class="btn ghost" href="#shop"><span>להמשיך לקנות</span></a></div>
+<p class="demo" style="margin-top:24px">אתר הדגמה: ההזמנה לא נשלחה לאף אחד ולא נגבה תשלום.</p>`;
+$('#copyMsg').onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='הועתק'}catch(err){e.target.textContent='ההעתקה נחסמה'}}}
+
+$('#bizForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.co.value.trim()||!f.name.value.trim()||!f.tel.value.trim()){$('#bizMsg').hidden=false;$('#bizMsg').textContent='מלאו שם חברה, איש קשר וטלפון.';return}$('#bizMsg').hidden=false;$('#bizMsg').textContent='באתר האמיתי הפנייה הייתה נשלחת למשק. בהדגמה הזו היא לא נשלחת לאף אחד.'});
+
+/* router */
+const VIEWS=['home','shop','product','boxes','story','visit','recipes','checkout','order'];
+function route(){let h=location.hash.slice(1)||'home';let view=h,arg='';
+if(h.startsWith('product-')){view='product';arg=h.slice(8)}
+if(h.startsWith('shop-')){view='shop';cat=h.slice(5);if(!CATS.some(c=>c[0]===cat))cat='all'}else if(h==='shop')cat='all';
+if(!VIEWS.includes(view))view='home';
+VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});
+document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(view==='shop')renderShop();if(view==='product')renderProduct(arg);if(view==='checkout')renderSummary();if(view==='order')renderOrder();
+window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+renderCart();route();
+}
+</script>
 </body>
 </html>
